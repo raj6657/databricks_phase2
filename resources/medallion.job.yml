@@ -1,0 +1,22 @@
+resources:
+  jobs:
+    Job_raj:
+      name: Job_raj
+      tasks:
+        - task_key: Bronze
+          notebook_task:
+            notebook_path: ../src/bronze.ipynb
+            base_parameters:
+              Catalog: ""
+            source: WORKSPACE
+        - task_key: Silver
+          depends_on:
+            - task_key: Bronze
+          notebook_task:
+            notebook_path: ../src/silver_gold.ipynb
+            base_parameters:
+              Catalog: ""
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
